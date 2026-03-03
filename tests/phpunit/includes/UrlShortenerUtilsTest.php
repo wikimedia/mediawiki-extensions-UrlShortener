@@ -2,6 +2,7 @@
 
 use MediaWiki\Block\AbstractBlock;
 use MediaWiki\Extension\UrlShortener\UrlShortenerUtils;
+use MediaWiki\MainConfigNames;
 use MediaWiki\User\User;
 
 /**
@@ -416,8 +417,41 @@ class UrlShortenerUtilsTest extends MediaWikiIntegrationTestCase {
 		$disallowedUrl = UrlShortenerUtils::validateUrl( 'https://en.wikipedia.org/wiki/A' );
 
 		$this->assertTrue( $allowedUrl );
-		$this->assertSame( 'example\.org', UrlShortenerUtils::getAllowedDomainsRegex() );
+		$this->assertSame( '^(.*\.)?example\.org$', UrlShortenerUtils::getAllowedDomainsRegex() );
 		$this->assertStringContainsString( 'urlshortener-error-disallowed-url', $disallowedUrl );
+
+		// Imposter URLs should fail.
+		$this->assertStringContainsString(
+			'urlshortener-error-disallowed-url',
+			UrlShortenerUtils::validateUrl( 'http://example.org.imposter.invalid/wiki/A' )
+		);
+
+		$this->assertStringContainsString(
+			'urlshortener-error-disallowed-url',
+			UrlShortenerUtils::validateUrl( 'http://imposter-example.org/wiki/A' )
+		);
+
+		// This should work since it's a valid subdomain to the wgServer URL.
+		$this->assertTrue(
+			UrlShortenerUtils::validateUrl( 'http://admin.example.org/wiki/A' )
+		);
+
+		// Let's try a server URL with a subdomain in it
+		$this->overrideConfigValues( [
+			MainConfigNames::Server => 'http://en.example.org',
+			MainConfigNames::CanonicalServer => 'http://en.example.org',
+		] );
+
+		$this->assertTrue( UrlShortenerUtils::validateUrl( 'http://en.example.org/test' ) );
+		$this->assertSame( '^(.*\.)?en\.example\.org$', UrlShortenerUtils::getAllowedDomainsRegex() );
+
+		$this->overrideConfigValues( [
+			MainConfigNames::Server => 'http://en.main.example.org',
+			MainConfigNames::CanonicalServer => 'http://en.main.example.org',
+		] );
+
+		$this->assertTrue( UrlShortenerUtils::validateUrl( 'http://en.main.example.org/test' ) );
+		$this->assertSame( '^(.*\.)?en\.main\.example\.org$', UrlShortenerUtils::getAllowedDomainsRegex() );
 	}
 
 	/**
