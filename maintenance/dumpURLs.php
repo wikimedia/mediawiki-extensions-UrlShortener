@@ -1,5 +1,6 @@
 <?php
 
+use MediaWiki\Extension\UrlShortener\UrlShortenerUtils;
 use MediaWiki\Maintenance\Maintenance;
 use Wikimedia\Rdbms\SelectQueryBuilder;
 
@@ -26,8 +27,12 @@ class DumpURLs extends Maintenance {
 		$this->requireExtension( 'UrlShortener' );
 	}
 
+	private function getUtils(): UrlShortenerUtils {
+		return $this->getServiceContainer()->get( 'UrlShortener.Utils' );
+	}
+
 	public function execute() {
-		$utils = $this->getServiceContainer()->get( 'UrlShortener.Utils' );
+		$utils = $this->getUtils();
 		$dbr = $utils->getReplicaDB();
 		$file = $this->getArg( 0 );
 		$this->output( "Writing to $file...\n" );
