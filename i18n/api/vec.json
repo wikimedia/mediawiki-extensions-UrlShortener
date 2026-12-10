@@ -1,0 +1,14 @@
+{
+	"@metadata": {
+		"authors": [
+			"Vajotwo"
+		]
+	},
+	"apihelp-shortenurl-summary": "Scurta un URL łongo.",
+	"apihelp-shortenurl-param-url": "URL da scurtar.",
+	"apihelp-shortenurl-param-qrcode": "Recupera un còdaxe QR. L’URL cołegà el vegnarà scurtà soło se el xe tanto łongo.",
+	"apihelp-shortenurl-example-1": "Recupera l’URL curto par <kbd><nowiki>https://en.wikipedia.org/wiki/Arctica</nowiki></kbd>.",
+	"apihelp-shortenurl-example-2": "Recupera un còdaxe QR par <kbd><nowiki>https://en.wikipedia.org/wiki/Arctica</nowiki></kbd>.",
+	"apierror-urlshortener-disabled": "No se poł crear URL curti novi",
+	"apierror-urlshortener-permissiondenied": "No te ga el dirito de crear URL curti"
+}
