@@ -1,0 +1,14 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"apihelp-shortenurl-summary": "لمبے URL کوں چھوٹا کرو۔",
+	"apihelp-shortenurl-param-url": "چھوٹا کرݨ آلا URL۔",
+	"apihelp-shortenurl-param-qrcode": "QR کوڈ گھنو۔ جڑیا URL صرف اوں ویلھے چھوٹا کیتا ویسی جے ایہہ ٻہوں لمبا ہووے۔",
+	"apihelp-shortenurl-example-1": "<kbd><nowiki>https://en.wikipedia.org/wiki/Arctica</nowiki></kbd> کیتے چھوٹا URL گھنو۔",
+	"apihelp-shortenurl-example-2": "<kbd><nowiki>https://en.wikipedia.org/wiki/Arctica</nowiki></kbd> کیتے QR کوڈ گھنو۔",
+	"apierror-urlshortener-disabled": "کوئی نویں چھوٹے URL بݨائے کائنی ونڄ سڳدے",
+	"apierror-urlshortener-permissiondenied": "تساں کوں چھوٹے URL بݨاوݨ دا حق کائنی"
+}

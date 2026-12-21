@@ -1,0 +1,10 @@
+{
+	"@metadata": {
+		"authors": [
+			"Bangsa Manusia"
+		]
+	},
+	"urlshortener-toolbox": "Kemua sa labi mababa a URL",
+	"urlshortener-toolbox-qrcode": "Downloaden i QR code",
+	"urlshortener-qrcode-downloaded": "Nadownload den i QR code sa SVG file"
+}
