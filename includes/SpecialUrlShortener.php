@@ -164,7 +164,7 @@ class SpecialUrlShortener extends FormSpecialPage {
 				'buttonflags' => [ 'primary', 'progressive' ],
 				'buttonid' => 'mw-urlshortener-submit',
 				'name' => 'url',
-				'label-message' => 'urlshortener-form-header',
+				'label' => $this->msg( 'urlshortener-form-header' )->text(),
 				'autofocus' => true,
 				'id' => 'ext-urlshortener-url-input',
 				'help' => $this->getApprovedDomainsMessage()->parse(),
