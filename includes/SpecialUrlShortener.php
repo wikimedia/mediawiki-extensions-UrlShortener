@@ -63,7 +63,9 @@ class SpecialUrlShortener extends FormSpecialPage {
 		}
 
 		if ( $this->getConfig()->get( 'UrlShortenerEnableQrCode' ) ) {
-			$this->getOutput()->addWikiMsg( 'urlshortener-qrcode-enabled' );
+			$this->getOutput()->addHTML(
+				Html::element( 'p', [], $this->msg( 'urlshortener-qrcode-enabled' )->text() )
+			);
 		}
 
 		parent::execute( $par );
