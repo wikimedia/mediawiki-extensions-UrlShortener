@@ -90,23 +90,24 @@ class SpecialLegacyShortUrl extends UnlistedSpecialPage {
 		}
 
 		$id = intval( base_convert( $urlFragment, 36, 10 ) );
-
 		$fname = __METHOD__;
-		$row = $this->cache->getWithSetCallback(
-			$this->cache->makeKey( 'shorturls-id', $id ),
-			$this->cache::TTL_MONTH,
-			function () use ( $id, $fname ) {
-				$dbr = $this->connectionProvider->getReplicaDatabase();
-				$row = $dbr->newSelectQueryBuilder()
-					->select( [ 'su_namespace', 'su_title' ] )
-					->from( 'shorturls' )
-					->where( [ 'su_id' => $id ] )
-					->caller( $fname )
-					->fetchRow();
+		$fetchRow = function () use ( $id, $fname ) {
+			$dbr = $this->connectionProvider->getReplicaDatabase();
+			$row = $dbr->newSelectQueryBuilder()
+				->select( [ 'su_namespace', 'su_title' ] )
+				->from( 'shorturls' )
+				->where( [ 'su_id' => $id ] )
+				->caller( $fname )
+				->fetchRow();
 
-				return $row ? (array)$row : false;
-			}
-		);
+			return $row ? (array)$row : false;
+		};
+
+		$row = $this->cache->buildGetWithSetCallback()
+			->key( 'shorturls-id', $id )
+			->keepForAMonth()
+			->callback( $fetchRow )
+			->fetch();
 
 		return $row ? Title::makeTitle( $row['su_namespace'], $row['su_title'] )->getFullURL() : null;
 	}
